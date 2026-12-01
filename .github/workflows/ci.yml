@@ -173,6 +173,7 @@ jobs:
       fail-fast: false
       matrix:
         version:
+          - '8.0'
           - '7.9'
           - '7.8'
           - '7.7'
@@ -227,7 +228,9 @@ jobs:
       fail-fast: false
       matrix:
         version:
+          - '11.1'
           - '11.0'
+          - '10.2'
           - '10.1'
           - '10.0'
           - '9.5'
@@ -249,6 +252,13 @@ jobs:
             uname: vax
             timeout: 30
 
+          # NetBSD/sparc64 is always emulated, and booting it takes several
+          # minutes. It's only built for some versions (see the exclusions
+          # below).
+          - name: sparc64
+            uname: sparc64
+            timeout: 30
+
         host:
           - name: ubuntu-latest
             work_directory: /home/runner/work/cross-platform-actions-action/cross-platform-actions-action
@@ -267,7 +277,7 @@ jobs:
           - version: '9.2'
             architecture: { name: arm64 }
 
-          # VAX images exist only for 10.1 and 11.0.
+          # VAX images exist only for 10.1 and newer.
           - version: '10.0'
             architecture: { name: vax }
 
@@ -282,6 +292,22 @@ jobs:
 
           - version: '9.2'
             architecture: { name: vax }
+
+          # sparc64 images exist only for 10.1 and newer.
+          - version: '10.0'
+            architecture: { name: sparc64 }
+
+          - version: '9.5'
+            architecture: { name: sparc64 }
+
+          - version: '9.4'
+            architecture: { name: sparc64 }
+
+          - version: '9.3'
+            architecture: { name: sparc64 }
+
+          - version: '9.2'
+            architecture: { name: sparc64 }
 
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -396,6 +422,7 @@ jobs:
       matrix:
         hostname: [runnervmg1sw1.local]
         version:
+          - 'r151060'
           - 'r151056'
 
         architecture:

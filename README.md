@@ -63,7 +63,7 @@ jobs:
 ### Full Example
 
 Here's a sample workflow file which will set up a matrix resulting in nine
-jobs. One which will run on FreeBSD 15.1, one which runs OpenBSD 7.9, one which
+jobs. One which will run on FreeBSD 15.1, one which runs OpenBSD 8.0, one which
 runs NetBSD 11.0, one which runs OpenBSD 7.9 on ARM64, one which runs NetBSD
 11.0 on ARM64, one which runs DragonFly BSD 6.4.2, one which runs MidnightBSD
 4.0.4, one which runs Haiku R1/beta6 and one which runs OmniOS r151056.
@@ -88,11 +88,11 @@ jobs:
 
           - name: openbsd
             architecture: x86-64
-            version: '7.9'
+            version: '8.0'
 
           - name: openbsd
             architecture: arm64
-            version: '7.9'
+            version: '8.0'
 
           - name: netbsd
             architecture: x86-64
@@ -309,6 +309,7 @@ operating system will list which versions are supported.
 
 | Version | x86-64 | arm64  |
 | ------- | ------ | ------ |
+| 8.0     | ✅     | ✅     |
 | 7.9     | ✅     | ✅     |
 | 7.8     | ✅     | ✅     |
 | 7.7     | ✅     | ✅     |
@@ -344,15 +345,17 @@ operating system will list which versions are supported.
 
 ### [NetBSD][netbsd_builder] (`netbsd`)
 
-| Version | x86-64 | arm64 | vax   |
-|---------|--------|-------|-------|
-| 11.0    | ✅     | ✅    | ✅    |
-| 10.1    | ✅     | ✅    | ✅    |
-| 10.0    | ✅     | ✅    | ❌    |
-| 9.5     | ✅     | ❌    | ❌    |
-| 9.4     | ✅     | ❌    | ❌    |
-| 9.3     | ✅     | ❌    | ❌    |
-| 9.2     | ✅     | ❌    | ❌    |
+| Version | x86-64 | arm64 | vax   | sparc64 |
+|---------|--------|-------|-------|---------|
+| 11.1    | ✅     | ✅    | ✅    | ✅      |
+| 11.0    | ✅     | ✅    | ✅    | ✅      |
+| 10.2    | ✅     | ✅    | ✅    | ✅      |
+| 10.1    | ✅     | ✅    | ✅    | ✅      |
+| 10.0    | ✅     | ✅    | ❌    | ❌      |
+| 9.5     | ✅     | ❌    | ❌    | ❌      |
+| 9.4     | ✅     | ❌    | ❌    | ❌      |
+| 9.3     | ✅     | ❌    | ❌    | ❌      |
+| 9.2     | ✅     | ❌    | ❌    | ❌      |
 
 Note, the VAX architecture runs on the [SIMH][simh_builder] simulator
 (MicroVAX 3900) instead of QEMU and comes with a couple of limitations:
@@ -366,6 +369,16 @@ Note, the VAX architecture runs on the [SIMH][simh_builder] simulator
     firmware self-test is unreliable when the machine is restarted inside the
     same simulator process.
 * The X11 sets are not installed on VAX due to the lack of a display.
+
+Note, the sparc64 architecture runs on QEMU's `sun4u` machine, which is always
+emulated, and comes with a couple of limitations:
+
+* The `sun4u` machine supports at most 3 GB of memory and a single CPU. Larger
+    `memory` inputs are clamped to 3 GB and the `cpu_count` input is ignored.
+* The emulated machine is slow; it takes several minutes to boot before the VM
+    becomes reachable.
+* Rebooting the VM (`cpa.sh --reboot`) is not supported: the machine's
+    firmware, OpenBIOS, fails to boot it again after a restart.
 
 ### [DragonFly BSD][dragonflybsd_builder] (`dragonflybsd`)
 
@@ -394,6 +407,7 @@ operating systems.
 
 | Version | x86-64 |
 |---------|--------|
+| r151060 | ✅     |
 | r151058 | ✅     |
 | r151056 | ✅     |
 
@@ -409,6 +423,7 @@ operating systems, see the sections for each operating system above.
 | `vax`        |                 |
 | `x86-64`     | `x86_64`, `x64` |
 | `riscv64`    | `riscv`, `rv64` |
+| `sparc64`    |                 |
 
 ### Hypervisors
 
