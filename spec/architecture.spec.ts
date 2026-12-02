@@ -160,6 +160,26 @@ describe('toKind', () => {
     })
   })
 
+  describe('sparc64', () => {
+    it('returns the sparc64 architecture', () => {
+      expect(architecture.toKind('sparc64')).toBe(architecture.Kind.sparc64)
+    })
+  })
+
+  describe('SPARC64', () => {
+    it('returns the sparc64 architecture', () => {
+      expect(architecture.toKind('SPARC64')).toBe(architecture.Kind.sparc64)
+    })
+  })
+
+  // `sparc` is the 32-bit architecture, a separate NetBSD port and QEMU
+  // emulator, so it must not resolve to sparc64.
+  describe('sparc', () => {
+    it('returns undefined', () => {
+      expect(architecture.toKind('sparc')).toBeUndefined()
+    })
+  })
+
   describe('invalid architecture', () => {
     it('returns undefined', () => {
       expect(architecture.toKind('null')).toBeUndefined()
